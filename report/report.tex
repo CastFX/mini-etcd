@@ -1,0 +1,317 @@
+%==============================================================================
+% mini-etcd -- project report
+%
+% Build:  tectonic report.tex
+%==============================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+%------------------------------------------------------------------------------
+% Code listings
+%------------------------------------------------------------------------------
+\lstdefinelanguage{Go}{
+  keywords={break,default,func,interface,select,case,defer,go,map,struct,
+            chan,else,goto,package,switch,const,fallthrough,if,range,type,
+            continue,for,import,return,var},
+  keywords=[2]{true,false,iota,nil,make,new,len,cap,append,copy,panic,recover},
+  keywords=[3]{bool,byte,error,int,int8,int16,int32,int64,rune,string,
+               uint,uint8,uint16,uint32,uint64},
+  sensitive=true,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+  morestring=[b]`,
+}
+
+\definecolor{codebg}{gray}{0.97}
+\definecolor{codekw}{RGB}{0,85,153}
+\definecolor{codecm}{RGB}{100,100,100}
+\definecolor{codest}{RGB}{153,51,0}
+
+\lstset{
+  language=Go,
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecm}\itshape,
+  stringstyle=\color{codest},
+  numbers=left,
+  numberstyle=\tiny\color{codecm},
+  numbersep=8pt,
+  frame=single,
+  rulecolor=\color{codebg},
+  breaklines=true,
+  showstringspaces=false,
+  captionpos=b,
+  xleftmargin=12pt,
+}
+
+%------------------------------------------------------------------------------
+% Shorthands
+%------------------------------------------------------------------------------
+\newcommand{\minietcd}{\texttt{mini-etcd}}
+\newcommand{\etcd}{\texttt{etcd}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+%------------------------------------------------------------------------------
+\title{\textbf{\minietcd}\\[0.3em]
+       \large A Raft-based distributed key-value store, built from scratch}
+\author{Christian Serra\\
+        \small \texttt{christian.serra2@studio.unibo.it}\\
+        \small Alma Mater Studiorum -- Universit\`a di Bologna}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+%==============================================================================
+\begin{abstract}
+% TODO: ~200 words
+\todo{abstract}
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%==============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+% TODO: what mini-etcd is, and why building one is worth doing.
+% Goal: the smallest system that is still recognisably etcd.
+
+\subsection{Motivation}
+\todo{why a clone rather than a library; what understanding it buys}
+
+\subsection{Objectives}
+% TODO: learning goals
+\todo{objectives}
+
+\subsection{Contributions}
+\todo{bulleted list of what this project delivers}
+
+\subsection{Structure of this report}
+\todo{one sentence per section}
+
+%==============================================================================
+\section{Background}
+\label{sec:background}
+
+\subsection{Consensus and the replicated state machine model}
+\todo{replicated log, deterministic state machine, why the two together give
+      a fault-tolerant service}
+
+\subsection{Raft}
+% TODO: what's implemented
+% Cite Ongaro and Ousterhout.
+\todo{Raft overview}
+
+\subsection{Consistency models}
+% TODO: linearizability (Herlihy and Wing), sequential consistency,
+% serializable and stale reads.
+\todo{consistency models}
+
+\subsection{The CAP trade-off}
+% TODO: state the choice explicitly
+\todo{CAP positioning}
+
+\subsection{etcd}
+\todo{what real etcd does that mini-etcd does not, and why those parts were cut}
+
+%==============================================================================
+\section{Requirements and scope}
+\label{sec:scope}
+
+\subsection{Functional requirements}
+\todo{table of requirements}
+
+\subsection{Non-functional requirements}
+\todo{consistency, fault tolerance (loss of one of three nodes), determinism
+      of the test suite}
+
+\subsection{Out of scope, and why}
+% TODO: log compaction and snapshots, dynamic membership change (joint consensus), Watch, Lease/TTL, gRPC wire-compatibility with etcdserverpb
+\todo{scope exclusions with justification}
+
+%==============================================================================
+\section{Architecture}
+\label{sec:architecture}
+
+% TODO: layer diagram. Client -> HTTP API -> server loop -> Raft core,
+% with the WAL and the MVCC store hanging off the server loop.
+\todo{architecture figure}
+
+\subsection{The Raft core as a pure state machine}
+\label{sec:pure-core}
+\todo{pure state machine rationale}
+
+\subsection{The Ready/Advance protocol}
+\todo{Ready/Advance}
+
+\subsection{State: persistent, volatile, leader-only}
+\todo{the three-way split, which is also the crash-recovery design}
+
+%==============================================================================
+\section{Implementation}
+\label{sec:implementation}
+
+\subsection{Leader election}
+\todo{election}
+
+\subsection{Log replication}
+\todo{replication}
+
+\subsection{Commitment and the current-term rule}
+\todo{commit rule}
+
+\subsection{Persistence: the write-ahead log}
+\todo{WAL}
+
+\subsection{The MVCC key-value store}
+\todo{MVCC store}
+
+\subsection{Transactions}
+\todo{transactions}
+
+\subsection{Linearizable reads via ReadIndex}
+\label{sec:readindex}
+\todo{ReadIndex}
+
+\subsection{Cluster deployment and the HTTP/JSON API}
+\todo{static 3-node configuration, peer transport, client API, leader redirection}
+
+\subsection{Language and tooling}
+\todo{Go, tooling, CI}
+
+%==============================================================================
+\section{Verification methodology}
+\label{sec:testing}
+
+
+\subsection{Deterministic simulation}
+\todo{deterministic simulation}
+
+\subsection{Fault injection}
+\todo{fault model and scenarios}
+
+\subsection{Safety invariants}
+\todo{invariant table}
+
+\subsection{Checking rules directly rather than waiting for consequences}
+\todo{direct rule checking}
+
+\subsection{Linearizability checking}
+\todo{linearizability checking}
+
+\subsection{Validating the test suite itself}
+\todo{falsifiability of the suite}
+
+%==============================================================================
+\section{Evaluation}
+\label{sec:evaluation}
+
+% TODO: numbers, from report/notes/
+
+\subsection{Correctness under faults}
+\todo{scenarios x seeds run; violations found and fixed}
+
+\subsection{Bugs found, and how}
+\todo{bug table}
+
+\subsection{Failover behaviour}
+\todo{time to elect after a leader crash; time for a restarted node to rejoin}
+
+\subsection{Consistency under partition}
+\todo{partition experiment}
+
+\subsection{Cost of durability}
+\todo{fsync policy vs throughput}
+
+\subsection{Threats to validity}
+\todo{limitations}
+
+%==============================================================================
+\section{Related work}
+\label{sec:related}
+\todo{etcd, Consul, ZooKeeper/ZAB, Paxos, Jepsen, deterministic simulation
+      testing as practised by FoundationDB and TigerBeetle}
+
+%==============================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+
+\subsection{Results}
+\todo{what was achieved, against section 3}
+
+\subsection{What was learned}
+\todo{lessons}
+
+\subsection{Future work}
+\todo{the section 3 exclusions, revisited as next steps}
+
+%==============================================================================
+\appendix
+
+\section{Repository and reproduction}
+\label{app:repro}
+\todo{reproduction instructions}
+
+\section{HTTP API reference}
+\label{app:api}
+\todo{endpoint table with request/response examples}
+
+%==============================================================================
+\begin{thebibliography}{9}
+
+\bibitem{raft}
+D.~Ongaro and J.~Ousterhout.
+\newblock In Search of an Understandable Consensus Algorithm (Extended Version).
+\newblock \emph{USENIX Annual Technical Conference}, 2014.
+\newblock \url{https://raft.github.io/raft.pdf}
+
+\bibitem{ongaro-thesis}
+D.~Ongaro.
+\newblock \emph{Consensus: Bridging Theory and Practice}.
+\newblock PhD thesis, Stanford University, 2014.
+
+\bibitem{linearizability}
+M.~P. Herlihy and J.~M. Wing.
+\newblock Linearizability: A Correctness Condition for Concurrent Objects.
+\newblock \emph{ACM Transactions on Programming Languages and Systems},
+  12(3):463--492, 1990.
+
+\bibitem{cap}
+S.~Gilbert and N.~Lynch.
+\newblock Brewer's Conjecture and the Feasibility of Consistent, Available,
+  Partition-Tolerant Web Services.
+\newblock \emph{ACM SIGACT News}, 33(2):51--59, 2002.
+
+\bibitem{etcd}
+etcd-io.
+\newblock etcd: A distributed, reliable key-value store.
+\newblock \url{https://github.com/etcd-io/etcd}
+
+\bibitem{porcupine}
+A.~Athalye.
+\newblock Porcupine: A fast linearizability checker written in Go.
+\newblock \url{https://github.com/anishathalye/porcupine}
+
+% TODO: add as you use them.
+
+\end{thebibliography}
+
+\end{document}
