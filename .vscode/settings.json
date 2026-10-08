@@ -1,0 +1,16 @@
+{
+  "files.exclude": {
+    "**/.git": true,
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/.DS_Store": true,
+    "**/Thumbs.db": true,
+    "**/__pycache__": true,
+    "**/.mypy_cache": true,
+    "**/.vscode/.react": true,
+    "**/report.aux": true,
+    "**/report.log": true,
+    "**/report.gz": true,
+    "**/report.out": true
+  }
+}
